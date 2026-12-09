@@ -3631,6 +3631,91 @@
         }
       }
     },
+    "/tenants/{tenantId}/invitations/accept": {
+      "post": {
+        "description": "Accepts a previously validated invitation only after an explicit POST from the invite confirmation page or a direct JSON API call.",
+        "tags": [
+          "Team Invitations"
+        ],
+        "summary": "Accept Team Invitation",
+        "operationId": "acceptTenantInvitation",
+        "parameters": [
+          {
+            "description": "Unique identifier of the tenant",
+            "name": "tenantId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "objectid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "invitation_token": {
+                    "description": "The unique, secure token from the invitation email.",
+                    "type": "string"
+                  },
+                  "invitation_id": {
+                    "description": "Identification of the invitation record.",
+                    "type": "string",
+                    "format": "objectid"
+                  }
+                }
+              }
+            }
+          },
+          "description": "Direct API request body for invitation acceptance."
+        },
+        "responses": {
+          "200": {
+            "description": "Invitation accepted successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/model.TeamInvitationAcceptResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed identifier or invalid token format.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/model.APIErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized: The invitation is either invalid or expired.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/model.APIErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error during acceptance.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/model.APIErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/tenants/{tenantId}/invitations/resend": {
       "post": {
         "security": [
@@ -7386,6 +7471,35 @@
             "description": "Unique session identifier.\nExample: \"66f5a3401e731fad63c652c0\"",
             "type": "string",
             "example": "66f5a3401e731fad63c652c0"
+          }
+        }
+      },
+      "model.TeamInvitationAcceptResponse": {
+        "type": "object",
+        "properties": {
+          "accepted": {
+            "type": "boolean"
+          },
+          "email": {
+            "type": "string"
+          },
+          "invitation_id": {
+            "type": "string"
+          },
+          "login_url": {
+            "type": "string"
+          },
+          "member_name": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "tenant_id": {
+            "type": "string"
+          },
+          "tenant_name": {
+            "type": "string"
           }
         }
       }
