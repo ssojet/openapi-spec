@@ -1,0 +1,98 @@
+# The management API routes core-api registers, one per line:
+#   METHOD PATH HANDLER
+# Paths are relative to the /api/v1 base URL, with the router's mount prefix
+# applied (the connection and directory handlers are mounted under /account).
+# Generated from the HandleFunc(...).Methods(...) registrations of the user,
+# passkey-management, role/permission, tenant, connection, directory, webhook
+# and event handlers. Regenerate it when routes change, then run
+# `python3 scripts/check_routes.py`.
+#
+# Every route here must be documented in spec/openapi.json or listed, with a
+# reason, in scripts/route-exclusions.txt.
+GET /users GetAllUsers
+POST /users CreateUser
+GET /users/export ExportUsers
+GET /users/{userId} GetUserByUserId
+PUT /users/{userId} UpdateUserByUserId
+DELETE /users/{userId} DeleteUserByUserId
+GET /users/{userId}/tenants GetUserTenantsByUserId
+GET /users/{userId}/roles GetUserRolesByUserId
+GET /users/{userId}/permissions GetUserPermissionsByUserId
+PUT /users/{userId}/roles AssignRoleUserByUserId
+POST /users/{userId}/verify GetVerifyUserByUserId
+GET /users/{useremail}/email GetUserByUserEmail
+GET /users/{userId}/audit/logs GetUserLoginLogsByUserId
+GET /users/connections/{connectionId} GetAllUsersByConnection
+GET /users/{userId}/authentication-methods GetUserMFAAuthenticationMethodByUserId
+GET /users/{userId}/passkeys listUserPasskeys
+DELETE /users/{userId}/passkeys deleteAllUserPasskeys
+POST /users/{userId}/passkeys/enroll-link createEnrollLink
+PATCH /users/{userId}/passkeys/{passkeyId} renameUserPasskey
+DELETE /users/{userId}/passkeys/{passkeyId} deleteUserPasskey
+GET /roles GetAllRoles
+GET /permissions GetAllPermission
+POST /roles CreateRole
+POST /permissions CreatePermission
+PUT /roles/assignpermission AssignPermission
+GET /roles/{roleId} GetRoleById
+PUT /roles/{roleId} UpdateRole
+GET /permissions/{permissionId} GetPermissionById
+PUT /permissions/{permissionId} UpdatePermission
+DELETE /roles/{roleId} DeleteRole
+DELETE /permissions/{permissionId} DeletePermission
+POST /tenants CreateTenant
+GET /tenants/{tenantId} GetTenantByTenantId
+GET /tenants GetAllTenants
+PUT /tenants/{tenantId} UpdateTenant
+DELETE /tenants/{tenantId} DeleteTenant
+GET /tenants/{tenantId}/users GetTenantUsersByTenantId
+POST /tenants/{tenantId}/users AddUsersByTenantId
+DELETE /tenants/{tenantId}/users RemoveUsersByTenantId
+GET /tenants/{tenantId}/users/list GetTenantWithMembersByTenantId
+GET /tenants/{tenantId}/users/{userId}/roles GetUserAssignedRolesByTenantId
+POST /tenants/{tenantId}/users/{userId}/roles AssignRoleToUsersByTenantId
+POST /tenants/{tenantId}/invitations TeamInvite
+POST /tenants/{tenantId}/invitations/resend ResendInvite
+DELETE /tenants/{tenantId}/invitations RemoveInvite
+GET /tenants/{tenantId}/invitations/accept VerifyTeamInvitation
+POST /tenants/{tenantId}/invitations/accept AcceptTeamInvitation
+GET /tenants/{tenantId}/invitations GetPendingInvitations
+GET /tenants/{tenantId}/portal/generate_link GetTenantAccessToken
+POST /tenants/{tenantId}/admin-session PostTenantAccessToken
+GET /tenants/{tenantId}/admin-session GetTenantAdminAccessToken
+DELETE /tenants/{tenantId}/admin-session RevokeTenantAdminAccessToken
+GET /tenants/{tenantId}/directories GetTenantDirectories
+GET /tenants/{tenantId}/directories/{directoryId} GetTenantDirectoryById
+GET /tenants/{tenantId}/directories/{directoryId}/users GetTenantDirectoryUsers
+GET /tenants/{tenantId}/directories/{directoryId}/users/{userId} GetTenantDirectoryUsersById
+GET /tenants/{tenantId}/directories/{directoryId}/groups GetTenantDirectoryGroups
+GET /tenants/{tenantId}/directories/{directoryId}/groups/{groupId} GetTenantDirectoryGroupsbyId
+GET /account/connections GetOrganizationConnections
+GET /account/connections/all GetOrganizationConnections
+GET /account/connections/tenants/{orgid} GetOrganizationConnectionsByOrgId
+GET /account/connections/providers GetProviderConnections
+POST /account/connections/add AddOrganizationConnection
+PUT /account/connections/{connectionId} UpdateOrganizationConnection
+PUT /account/connections/{connectionId}/attributesmapping UpdateConnectionMapping
+POST /account/connections/{connectionId}/sp-certificate/rotate RotateSPCertificate
+DELETE /account/connections/{connectionId} DeleteOrganizationConnection
+GET /account/connections/{connectionId} GetOrganizationConnectionbyId
+GET /account/{tenantId}/directory GetAllDirectoriesByTenantId
+POST /account/{tenantId}/directory CreateDirectory
+PUT /account/directory/{directoryId}/roles UpdateDirectoryGroupRolesMapping
+PUT /account/{tenantId}/directory/{directoryId} UpdateDirectory
+PUT /account/directory/{directoryId}/attribute UpdateDirectoryAttribute
+POST /account/{tenantId}/directory/{directoryId}/rotate AddDirectoryToken
+DELETE /account/directory/{directoryId} DeleteDirectoryById
+GET /account/{tenantId}/directory/{directoryId}/groups/statistics GetTenantDirectoryGroupStatistics
+GET /project/webhooks GetWebhooks
+POST /project/webhooks CreateWebhook
+PUT /project/webhooks/{webhookId} UpdateWebhook
+DELETE /project/webhooks/{webhookId} DeleteWebhook
+POST /project/webhooks/{webhookId}/test TestWebhook
+GET /events ListEvents
+GET /events/export ExportEvents
+GET /events/config GetConfig
+PUT /events/config UpdateConfig
+POST /events/sweep-timeouts SweepTimeouts
+GET /events/{eventId} GetEvent

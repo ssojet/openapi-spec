@@ -1,0 +1,36 @@
+# Management routes that are deliberately NOT in spec/openapi.json.
+#   METHOD PATH  reason
+# scripts/check_routes.py fails if a route listed here is documented after
+# all, so remove the line when you document one.
+
+# Aliases and stubs
+GET    /account/connections/all                 alias of GET /account/connections
+POST   /users/{userId}/verify                   stub: answers {"ok":true} and does nothing
+
+# Not released yet: user passkey management
+GET    /users/{userId}/passkeys                 passkey management is not released yet
+DELETE /users/{userId}/passkeys                 passkey management is not released yet
+POST   /users/{userId}/passkeys/enroll-link     passkey management is not released yet
+PATCH  /users/{userId}/passkeys/{passkeyId}     passkey management is not released yet
+DELETE /users/{userId}/passkeys/{passkeyId}     passkey management is not released yet
+
+# Dashboard-internal directory configuration. Directories are read through
+# /tenants/{tenantId}/directories; three of these routes are stubs that ignore
+# the request (DeleteDirectoryById, UpdateDirectoryAttribute,
+# UpdateDirectoryGroupRolesMapping).
+GET    /account/{tenantId}/directory                                   dashboard-internal
+POST   /account/{tenantId}/directory                                   dashboard-internal
+PUT    /account/{tenantId}/directory/{directoryId}                     dashboard-internal
+POST   /account/{tenantId}/directory/{directoryId}/rotate              dashboard-internal
+GET    /account/{tenantId}/directory/{directoryId}/groups/statistics   dashboard-internal
+PUT    /account/directory/{directoryId}/roles                          dashboard-internal stub
+PUT    /account/directory/{directoryId}/attribute                      dashboard-internal stub
+DELETE /account/directory/{directoryId}                                dashboard-internal stub
+
+# Operations
+POST   /events/sweep-timeouts                   maintenance job run on a schedule by SSOJet, not a customer API
+
+# End-user self-service routes. They are registered under /auth only
+# (/auth/tenants/{tenantId}/connections); route dumps that drop the mount
+# prefix list them here.
+GET    /tenants/{tenantId}/connections          end-user route, registered only under /auth

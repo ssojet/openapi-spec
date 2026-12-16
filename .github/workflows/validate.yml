@@ -15,3 +15,10 @@ jobs:
       - uses: actions/checkout@v4
       - name: Check spec/openapi.json
         run: python3 scripts/validate.py
+      - name: Check the spec covers every management route
+        run: python3 scripts/check_routes.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Lint with Redocly
+        run: npx --yes @redocly/cli@2.94.0 lint spec/openapi.json
