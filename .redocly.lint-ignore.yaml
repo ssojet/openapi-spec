@@ -1,0 +1,6 @@
+# Problems Redocly's linter is told to ignore, each for a stated reason.
+# See https://redocly.com/docs/cli/ for more information.
+spec/openapi.json:
+  # GET /health always answers 200; it has no client error to document.
+  operation-4xx-response:
+    - '#/paths/~1health/get/responses'

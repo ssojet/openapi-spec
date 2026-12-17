@@ -22,11 +22,24 @@ schemas = spec.get("components", {}).get("schemas", {})
 op_ids, ops = {}, 0
 
 
+def resolves(ref):
+    """True when a local `#/...` reference points at something in the spec."""
+    if not ref.startswith("#/"):
+        return True  # external references are not checked
+    node = spec
+    for part in ref[2:].split("/"):
+        part = part.replace("~1", "/").replace("~0", "~")
+        if not isinstance(node, dict) or part not in node:
+            return False
+        node = node[part]
+    return True
+
+
 def walk(node, where):
     if isinstance(node, dict):
         for key, val in node.items():
             if key == "$ref" and isinstance(val, str):
-                if val.startswith("#/components/schemas/") and val.split("/")[-1] not in schemas:
+                if not resolves(val):
                     errors.append(f"broken $ref {val} in {where}")
             else:
                 walk(val, where)
@@ -57,6 +70,9 @@ for path, item in spec.get("paths", {}).items():
             if name not in declared:
                 errors.append(f"path param {{{name}}} not declared: {where}")
         walk(op, where)
+
+for section in ("components", "x-webhooks"):
+    walk(spec.get(section, {}), section)
 
 if errors:
     print(f"FAIL: {len(errors)} problem(s)")

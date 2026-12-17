@@ -1,0 +1,9 @@
+# Configuration for `npx @redocly/cli lint spec/openapi.json`.
+extends:
+  - recommended
+rules:
+  # /users/connections/{connectionId} and /users/{userId}/roles both match
+  # /users/connections/roles. That is how the server's routes are laid out
+  # (the literal route is registered first and wins), so the spec describes
+  # it as it is rather than inventing paths that do not exist.
+  no-ambiguous-paths: off
